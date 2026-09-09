@@ -1,4 +1,4 @@
-<img src="ThePrimerIsRightLogo.png" width="20% />
+<img src="ThePrimerIsRightLogo.png" width="20%" />
 
 # The Primer is Right
 
