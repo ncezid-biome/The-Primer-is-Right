@@ -1,4 +1,4 @@
-![Repo logo the primer is right](ThePrimerIsRightLogo.png)
+<img src="ThePrimerIsRightLogo.png" width="20% />
 
 # The Primer is Right
 
