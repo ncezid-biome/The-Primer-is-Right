@@ -16,7 +16,7 @@
 ## HMAS Allele Categorization — Nextflow Pipeline
 
 Standardized Nextflow workflow covering blast-result ingestion through the
-cross-sample collapsed PPID summary for HMAS (Hierarchical Multiplex Amplicon
+cross-sample collapsed PPID summary for HMAS (Highly Multiplex Amplicon
 Sequencing) allele categorization.
 
 **Full design rationale:** [`docs/DESIGN.md`](docs/DESIGN.md)
