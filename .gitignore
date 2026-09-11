@@ -1,0 +1,70 @@
+# ==============================================================================
+# .gitignore for hmas-allele-categorization
+#
+# Every entry below is tied to something specific this pipeline actually
+# produces or uses at runtime -- see docs/DESIGN.md for the pipeline design
+# these paths correspond to. Avoid adding generic entries without a reason;
+# keep this list traceable to real pipeline behavior.
+# ==============================================================================
+
+# --- Nextflow execution artifacts ---
+# Nextflow's working directory: every process's isolated scratch/staging
+# space. Large, ephemeral, and regenerated on every run -- never useful to
+# commit.
+work/
+
+# Nextflow's own run-state and history files (created in the directory
+# `nextflow run` is invoked from).
+.nextflow/
+.nextflow.log*
+
+# Nextflow execution reports -- these are configured in nextflow.config
+# (report{}, timeline{}, trace{} blocks) to write into params.output_dir,
+# but if that ever resolves to the repo root during local testing, don't
+# let them get committed by accident.
+pipeline_report.html
+pipeline_timeline.html
+pipeline_trace.txt
+
+# --- Pipeline output ---
+# Per DESIGN.md section 3.3, every real run creates its own timestamped
+# run_<YYYYMMDD_HHMMSS>/ directory under --output_dir. If --output_dir is
+# ever pointed at (or under) the repo directory during local testing, these
+# should never be committed -- they are regenerable run output, not source.
+run_*/
+
+# --- nf-test artifacts ---
+# nf-test's own working/scratch directory (distinct from Nextflow's work/).
+.nf-test/
+tests/.nf-test/
+
+# NOTE: nf-test *snapshot* files (tests/**/*.snap) are intentionally NOT
+# ignored -- per tests/README.md, these are meant to be committed once
+# verified by hand, since they're what future test runs diff against.
+
+# --- R artifacts ---
+# Base R session/history files that can appear if a script is sourced
+# interactively rather than run via Rscript.
+.Rhistory
+.RData
+.Rproj.user/
+
+# renv's local package cache/library -- NOT the lockfile itself.
+# renv.lock (tracked, per DESIGN.md section 6) records exact package
+# versions; renv/library/ is the actual downloaded package binaries, which
+# are large, platform-specific, and regenerable from the lockfile.
+renv/library/
+renv/staging/
+
+# --- OS / editor cruft ---
+.DS_Store
+Thumbs.db
+*.swp
+*~
+
+# --- Explicitly NOT ignored (documented here to prevent future accidental additions) ---
+# The following are deliberately tracked and should never be added above:
+#   - renv.lock                          (package version pinning, DESIGN.md section 6)
+#   - tests/fixtures/**                  (synthetic test data, small and fixed)
+#   - tests/**/*.snap                    (nf-test snapshots, committed after manual verification)
+#   - docs/frozen_reference_2026-08-25.md (verbatim copy, intentionally frozen)
