@@ -64,6 +64,8 @@ The historical script execution:
 python blast_batch_v2.py --tsv assembly-hmas-mapping.txt --assemblyDir /scicomp/groups-pure/EDLB/projects/validation/ONT_hybrid_assembly/20260603_PN_ONT_Salm_Esch/output/polypolish_polish --ampDir ../sm_output_v1.2.5_20260622_154742/ --outDir 20260813_outputs/blastn/
 ```
 
+The HMAS data used in this analysis (14 isolates with high quality ONT assemblies) is here: `/scicomp/instruments-pure/23-7-440_Illumina-MiSeqi100-SH00687/20260605_SH00687_0016_ASC2127963-SC3/Analysis/1/Data/BCLConvert/fastq/`.
+
 ## Scripts not present in this directory
 
 The step-5/6 exploratory and manual-review scripts referenced in
@@ -71,4 +73,4 @@ The step-5/6 exploratory and manual-review scripts referenced in
 `catB_single_sample_seqid_extraction.R`, `extract_raw_alleles.py`, and
 related `varied_catA_catB_*` breakdown scripts) are **not currently tracked
 in this repository**. They remain out of scope for the standardized
-pipeline; see `docs/DESIGN.md` §1.2.
+pipeline; see `docs/DESIGN.md` §1.2. __Updated 2026-09-16:__ files can now be found in repo under draft_scripts/exploratory.
