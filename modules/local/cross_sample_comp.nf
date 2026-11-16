@@ -3,7 +3,7 @@
     CROSS_SAMPLE_COMP — primer_pair_cross_sample_comp.R (gather step)
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
     Collects ALL per-sample category files + the oligo reference and produces the
-    consistent_*/varied/missing PPID tables. This is inherently a gather (needs every
+    consistent/varied/missing PPID tables. This is inherently a gather (needs every
     sample), so it takes a *list* of category files staged into the work dir.
 */
 process CROSS_SAMPLE_COMP {
