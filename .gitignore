@@ -56,6 +56,17 @@ tests/.nf-test/
 renv/library/
 renv/staging/
 
+# --- Python artifacts ---
+# bin/blast_batch.py is executed by the pipeline (and may be run directly
+# during development). CPython writes byte-compiled copies next to it in
+# bin/__pycache__/ the first time the module is imported or compiled.
+# These are interpreter- and platform-version-specific (e.g.
+# blast_batch.cpython-310.pyc), regenerate automatically, and must never
+# be committed -- a stale .pyc from a different Python version is a
+# confusing failure mode.
+__pycache__/
+*.py[cod]
+
 # --- OS / editor cruft ---
 .DS_Store
 Thumbs.db
